@@ -3,1365 +3,553 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chicago Aerial Photography & Video | Premium Drone Media</title>
+<title>Chicago Aerials by Josh Maxwell | Premium Drone Photos & Video</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700;900&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap');
 
   :root {
+    --bg: #09121b;
+    --bg-2: #0f1d2b;
+    --panel: rgba(255,255,255,0.05);
+    --line: rgba(255,255,255,0.12);
+    --gold: #d2ac67;
+    --gold-2: #b98f48;
+    --text: #f4f0ea;
+    --muted: rgba(244,240,234,0.72);
+    --cream: #f7f3ee;
     --navy: #0d1b2a;
-    --gold: #c4a05a;
-    --cream: #f8f5f0;
-    --gray: #777;
   }
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
+  * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
-
   body {
-    font-family: 'Lato', sans-serif;
-    background: var(--navy);
-    color: #fff;
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
   }
-
   a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
 
-  /* ── NAV ── */
   nav {
     position: fixed;
-    top: 0; left: 0; right: 0;
+    inset: 0 0 auto 0;
     z-index: 100;
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    padding: 20px 48px;
-    background: linear-gradient(to bottom, rgba(13,27,42,0.95), transparent);
-    transition: background 0.3s;
-  }
-  nav.scrolled {
-    background: rgba(13,27,42,0.97);
-    box-shadow: 0 2px 20px rgba(0,0,0,0.4);
+    align-items: center;
+    padding: 20px 42px;
+    background: linear-gradient(to bottom, rgba(9,18,27,0.92), rgba(9,18,27,0.35));
+    backdrop-filter: blur(6px);
   }
   .nav-logo {
     font-family: 'Playfair Display', serif;
-    font-size: 20px;
-    font-weight: 600;
-    color: #fff;
-    letter-spacing: 0.5px;
+    font-size: 22px;
+    letter-spacing: .4px;
   }
   .nav-logo span { color: var(--gold); }
   .nav-links {
     display: flex;
-    gap: 36px;
     list-style: none;
+    gap: 26px;
   }
   .nav-links a {
     font-size: 12px;
-    font-weight: 700;
+    text-transform: uppercase;
     letter-spacing: 2px;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.8);
-    transition: color 0.2s;
-  }
-  .nav-links a:hover { color: var(--gold); }
-
-  /* ── PRICING ── */
-  .pricing-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 24px;
-    max-width: 1000px;
-    margin: 0 auto;
-  }
-  .pricing-card {
-    background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(255,255,255,0.12);
-    padding: 36px 28px;
-    position: relative;
-    transition: border-color 0.3s, transform 0.3s;
-    display: flex;
-    flex-direction: column;
-  }
-  .pricing-card:hover {
-    border-color: var(--gold);
-    transform: translateY(-4px);
-  }
-  .pricing-card.featured {
-    background: rgba(196,160,90,0.1);
-    border-color: var(--gold);
-    transform: scale(1.03);
-  }
-  .pricing-badge {
-    position: absolute;
-    top: -14px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: var(--gold);
-    color: var(--navy);
-    font-size: 10px;
-    font-weight: 900;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    padding: 5px 16px;
-    white-space: nowrap;
-  }
-  .pricing-tier {
-    font-size: 10px;
+    color: rgba(255,255,255,0.86);
     font-weight: 700;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 8px;
-  }
-  .pricing-name {
-    font-family: 'Playfair Display', serif;
-    font-size: 26px;
-    font-weight: 600;
-    color: #fff;
-    margin-bottom: 6px;
-  }
-  .pricing-hours {
-    font-size: 12px;
-    color: rgba(255,255,255,0.5);
-    margin-bottom: 20px;
-    letter-spacing: 1px;
-  }
-  .pricing-price {
-    font-size: 48px;
-    font-weight: 900;
-    color: #fff;
-    line-height: 1;
-    margin-bottom: 4px;
-  }
-  .pricing-price span {
-    font-size: 20px;
-    font-weight: 400;
-    color: var(--gold);
-  }
-  .pricing-per {
-    font-size: 12px;
-    color: rgba(255,255,255,0.45);
-    margin-bottom: 28px;
-  }
-  .pricing-features {
-    list-style: none;
-    flex: 1;
-    margin-bottom: 28px;
-  }
-  .pricing-features li {
-    font-size: 13px;
-    color: rgba(255,255,255,0.75);
-    line-height: 1.5;
-    padding: 7px 0;
-    border-bottom: 1px solid rgba(255,255,255,0.07);
-    display: flex;
-    gap: 10px;
-    align-items: flex-start;
-  }
-  .pricing-features li::before {
-    content: '✓';
-    color: var(--gold);
-    font-weight: 700;
-    flex-shrink: 0;
-    margin-top: 1px;
-  }
-  .pricing-cta {
-    display: block;
-    text-align: center;
-    padding: 14px;
-    font-weight: 700;
-    font-size: 12px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    border: 1px solid rgba(255,255,255,0.3);
-    color: #fff;
-    transition: all 0.2s;
-    cursor: pointer;
-  }
-  .pricing-cta:hover, .pricing-card.featured .pricing-cta {
-    background: var(--gold);
-    border-color: var(--gold);
-    color: var(--navy);
-  }
-  .pricing-addons {
-    max-width: 700px;
-    margin: 48px auto 0;
-    text-align: center;
-  }
-  .pricing-addons p {
-    font-size: 13px;
-    color: rgba(255,255,255,0.55);
-    line-height: 2;
-  }
-  .pricing-addons strong { color: rgba(255,255,255,0.8); }
-
-  /* ── BOOKING ── */
-  .booking-form {
-    max-width: 680px;
-    margin: 0 auto;
-    background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(255,255,255,0.1);
-    padding: 48px;
-  }
-  .form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    margin-bottom: 16px;
-  }
-  .form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .form-group label {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--gold);
-  }
-  .form-group input,
-  .form-group select,
-  .form-group textarea {
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.15);
-    color: #fff;
-    padding: 12px 16px;
-    font-size: 14px;
-    font-family: 'Lato', sans-serif;
-    outline: none;
-    transition: border-color 0.2s;
-    width: 100%;
-  }
-  .form-group input:focus,
-  .form-group select:focus,
-  .form-group textarea:focus {
-    border-color: var(--gold);
-  }
-  .form-group select option { background: var(--navy); }
-  .form-group textarea { resize: vertical; min-height: 100px; }
-  .form-full { grid-column: 1 / -1; }
-  .form-submit {
-    width: 100%;
-    background: var(--gold);
-    border: none;
-    color: var(--navy);
-    font-weight: 900;
-    font-size: 13px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    padding: 18px;
-    cursor: pointer;
-    margin-top: 8px;
-    font-family: 'Lato', sans-serif;
-    transition: background 0.2s;
-  }
-  .form-submit:hover { background: #b08940; }
-  .form-note {
-    text-align: center;
-    font-size: 12px;
-    color: rgba(255,255,255,0.4);
-    margin-top: 16px;
-    line-height: 1.6;
   }
 
-  /* ── HERO ── */
   #hero {
+    min-height: 100vh;
     position: relative;
-    height: 100vh;
-    min-height: 600px;
-    overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
+    text-align: center;
+    overflow: hidden;
   }
   .hero-bg {
-    position: absolute; inset: 0;
-    background: url('https://cdn.myportfolio.com/7ec43815-dfda-4a88-a0e1-4362d4b29373/24b88cea-52f0-4259-9e32-5688c1f75f60_rw_1920.jpg?h=b6efca4820d9f25d4b8b5035fafdbd38') center/cover no-repeat;
-  }
-  .hero-overlay {
-    position: absolute; inset: 0;
-    background: linear-gradient(to bottom, rgba(13,27,42,0.5) 0%, rgba(13,27,42,0.7) 100%);
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(rgba(9,18,27,0.35), rgba(9,18,27,0.82)),
+      url('https://cdn.myportfolio.com/91813933-56d9-4038-a217-d9c199846b2a/1562d0a7-c36e-486e-ac8c-fc6048c78cbd_rw_3840.jpg?h=6d87f894116e65ebf4fbfb0b9b410d71') center/cover no-repeat;
+    transform: scale(1.04);
   }
   .hero-content {
     position: relative;
-    text-align: center;
-    padding: 0 24px;
+    z-index: 1;
+    width: min(980px, calc(100% - 40px));
+    padding-top: 70px;
   }
-  .hero-label {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 5px;
-    text-transform: uppercase;
+  .eyebrow {
+    display: inline-block;
     color: var(--gold);
-    margin-bottom: 16px;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-weight: 800;
+    margin-bottom: 18px;
   }
-  .hero-title {
+  h1 {
     font-family: 'Playfair Display', serif;
-    font-size: clamp(42px, 7vw, 80px);
-    font-weight: 400;
-    color: #fff;
-    line-height: 1.1;
-    margin-bottom: 20px;
+    font-size: clamp(46px, 8vw, 88px);
+    line-height: 1.03;
+    font-weight: 600;
+    margin-bottom: 18px;
   }
-  .hero-title em { font-style: italic; color: var(--gold); }
+  h1 em { color: var(--gold); font-style: italic; font-weight: 400; }
   .hero-sub {
-    font-size: 16px;
-    color: rgba(255,255,255,0.88);
-    max-width: 700px;
+    width: min(760px, 100%);
     margin: 0 auto 20px;
-    line-height: 1.7;
-    font-weight: 300;
+    color: var(--muted);
+    font-size: 18px;
   }
   .hero-proof {
     display: flex;
+    gap: 10px;
     justify-content: center;
-    gap: 12px;
     flex-wrap: wrap;
-    margin: 0 auto 34px;
-    max-width: 900px;
+    margin-bottom: 30px;
   }
-  .proof-pill {
+  .hero-proof span {
     border: 1px solid rgba(255,255,255,0.14);
-    background: rgba(255,255,255,0.08);
-    color: rgba(255,255,255,0.86);
+    background: rgba(255,255,255,0.07);
     padding: 10px 14px;
     font-size: 11px;
-    letter-spacing: 1px;
     text-transform: uppercase;
+    letter-spacing: 1.4px;
+    color: rgba(255,255,255,0.88);
   }
   .hero-cta {
-    display: inline-flex;
-    gap: 16px;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-  .btn-primary {
-    background: var(--gold);
-    color: #fff;
-    font-weight: 700;
-    font-size: 12px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    padding: 16px 32px;
-    transition: background 0.2s;
-  }
-  .btn-primary:hover { background: #b08940; }
-  .btn-outline {
-    border: 1px solid rgba(255,255,255,0.5);
-    color: #fff;
-    font-weight: 700;
-    font-size: 12px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    padding: 16px 32px;
-    transition: border-color 0.2s, color 0.2s;
-  }
-  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
-  .scroll-hint {
-    position: absolute;
-    bottom: 32px;
-    left: 50%;
-    transform: translateX(-50%);
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-    opacity: 0.6;
-    animation: bounce 2s infinite;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
   }
-  .scroll-hint span { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; }
-  .scroll-hint::after {
-    content: '';
-    width: 1px;
-    height: 40px;
-    background: var(--gold);
-  }
-  @keyframes bounce {
-    0%, 100% { transform: translateX(-50%) translateY(0); }
-    50% { transform: translateX(-50%) translateY(6px); }
-  }
-
-  /* ── SECTIONS ── */
-  section { padding: 80px 48px; }
-
-  .section-header {
-    text-align: center;
-    margin-bottom: 48px;
-  }
-  .section-label {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 4px;
+  .btn, .btn-alt {
+    padding: 16px 28px;
+    font-size: 12px;
     text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 800;
+  }
+  .btn {
+    background: var(--gold);
+    color: #fff;
+  }
+  .btn-alt {
+    border: 1px solid rgba(255,255,255,0.34);
+    color: #fff;
+  }
+
+  section { padding: 88px 28px; }
+  .section-inner { width: min(1140px, 100%); margin: 0 auto; }
+  .section-head { text-align: center; margin-bottom: 44px; }
+  .section-head .kicker {
     color: var(--gold);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-weight: 800;
     margin-bottom: 10px;
   }
-  .section-title {
+  .section-head h2 {
     font-family: 'Playfair Display', serif;
-    font-size: 36px;
-    font-weight: 400;
+    font-size: clamp(34px, 4.6vw, 52px);
+    font-weight: 600;
     margin-bottom: 12px;
   }
-  .divider {
-    width: 48px;
-    height: 2px;
-    background: var(--gold);
-    margin: 16px auto;
-  }
-  .section-sub {
-    font-size: 15px;
-    color: rgba(255,255,255,0.6);
-    max-width: 520px;
+  .section-head p {
+    color: var(--muted);
+    width: min(700px, 100%);
     margin: 0 auto;
-    line-height: 1.7;
+    font-size: 16px;
   }
 
-  /* ── HIGHLIGHT REEL ── */
-  #reel {
-    background: var(--navy);
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 80px 48px;
-  }
-
-  .reel-carousel {
-    position: relative;
-    max-width: 860px;
-    margin: 0 auto;
-  }
-
-  .reel-slides {
-    position: relative;
-    width: 100%;
-    overflow: hidden;
-  }
-
-  .reel-slide {
-    display: none;
-  }
-  .reel-slide.active {
-    display: block;
-    animation: fadeIn 0.5s ease;
-  }
-  @keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-
-  .video-frame {
-    position: relative;
-    width: 100%;
-    padding-top: 56.25%;
-    background: #000;
-  }
-  .video-frame iframe {
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    border: none;
-  }
-
-  .reel-nav {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-    margin-top: 24px;
-  }
-  .reel-btn {
-    background: transparent;
-    border: 1px solid rgba(255,255,255,0.3);
-    color: #fff;
-    width: 44px;
-    height: 44px;
-    font-size: 18px;
-    cursor: pointer;
-    transition: border-color 0.2s, color 0.2s;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .reel-btn:hover { border-color: var(--gold); color: var(--gold); }
-  .reel-dots {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-  }
-  .reel-dot {
-    width: 8px;
-    height: 8px;
-    background: rgba(255,255,255,0.3);
-    border-radius: 50%;
-    cursor: pointer;
-    transition: background 0.2s, transform 0.2s;
-  }
-  .reel-dot.active {
-    background: var(--gold);
-    transform: scale(1.3);
-  }
-  .reel-counter {
-    font-size: 12px;
-    color: rgba(255,255,255,0.5);
-    letter-spacing: 2px;
-    min-width: 48px;
-    text-align: center;
-  }
-
-  .reel-thumbs {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 6px;
-    margin-top: 12px;
-    max-width: 860px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-  .reel-thumb {
-    background: rgba(255,255,255,0.08);
-    border: 2px solid transparent;
-    padding: 10px 8px;
-    cursor: pointer;
-    text-align: center;
-    transition: border-color 0.2s, background 0.2s;
-  }
-  .reel-thumb:hover, .reel-thumb.active {
-    border-color: var(--gold);
-    background: rgba(196,160,90,0.15);
-  }
-  .reel-thumb span {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.6);
-  }
-  .reel-thumb.active span { color: var(--gold); }
-  .reel-thumb-icon { font-size: 20px; display: block; margin-bottom: 4px; }
-
-  /* ── PHOTOS ── */
-  #photos {
-    background: var(--cream);
-  }
-  #photos .section-title { color: var(--navy); }
-  #photos .section-sub { color: #666; }
-
-  .photo-masonry {
-    max-width: 1100px;
-    margin: 0 auto;
-    columns: 3;
-    column-gap: 8px;
-  }
-  .photo-item {
-    break-inside: avoid;
-    margin-bottom: 8px;
-    position: relative;
-    overflow: hidden;
-    cursor: pointer;
-  }
-  .photo-item img {
-    width: 100%;
-    display: block;
-    transition: transform 0.4s ease;
-  }
-  .photo-item:hover img { transform: scale(1.04); }
-  .photo-item .photo-overlay {
-    position: absolute; inset: 0;
-    background: linear-gradient(transparent 55%, rgba(13,27,42,0.8));
-    opacity: 0;
-    transition: opacity 0.3s;
-  }
-  .photo-item:hover .photo-overlay { opacity: 1; }
-  .photo-item .photo-caption {
-    position: absolute;
-    bottom: 0; left: 0; right: 0;
-    padding: 16px;
-    transform: translateY(10px);
-    opacity: 0;
-    transition: all 0.3s;
-  }
-  .photo-item:hover .photo-caption {
-    transform: translateY(0);
-    opacity: 1;
-  }
-  .photo-item .photo-caption p {
-    font-family: 'Playfair Display', serif;
-    font-style: italic;
-    color: #fff;
-    font-size: 13px;
-  }
-
-  /* ── TRUST ── */
-  #trust {
-    background: linear-gradient(180deg, #09131e 0%, #0d1b2a 100%);
-  }
-  .trust-grid {
-    max-width: 1100px;
-    margin: 0 auto;
+  #videos { background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%); }
+  .video-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
+    gap: 20px;
   }
-  .trust-card {
-    background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(255,255,255,0.1);
-    padding: 30px 26px;
-  }
-  .trust-card h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 24px;
-    margin-bottom: 12px;
-    color: #fff;
-  }
-  .trust-card p {
-    font-size: 14px;
-    line-height: 1.75;
-    color: rgba(255,255,255,0.72);
-  }
-
-  /* ── ABOUT ── */
-  #about {
-    background: var(--navy);
-    max-width: 100%;
-  }
-  .about-grid {
-    max-width: 1100px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: center;
-  }
-  .about-photo {
-    position: relative;
-    height: 460px;
+  .video-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
     overflow: hidden;
   }
-  .about-photo img {
+  .video-frame { position: relative; padding-top: 56.25%; background: #000; }
+  .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video-card p {
+    padding: 14px 16px 18px;
+    color: rgba(255,255,255,0.88);
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  #photos { background: var(--cream); color: var(--navy); }
+  #photos .section-head p, #process .section-head p { color: #5f6973; }
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .photo-card {
+    position: relative;
+    overflow: hidden;
+    background: #d9d9d9;
+    min-height: 240px;
+  }
+  .photo-card img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform .35s ease;
   }
-  .about-photo::after {
-    content: '';
-    position: absolute;
-    bottom: -8px; right: -8px;
-    width: 80%;
-    height: 80%;
-    border: 2px solid var(--gold);
-    z-index: -1;
-  }
-  .about-text .section-label { text-align: left; }
-  .about-text .section-title { text-align: left; }
-  .about-text .divider { margin: 16px 0; }
-  .about-text p {
-    font-size: 14px;
-    color: rgba(255,255,255,0.75);
-    line-height: 1.85;
-    margin-bottom: 14px;
-  }
-  .about-quote {
-    font-family: 'Playfair Display', serif;
-    font-style: italic;
-    font-size: 16px;
-    color: var(--gold);
-    line-height: 1.7;
-    border-left: 3px solid var(--gold);
-    padding-left: 20px;
-    margin: 24px 0;
-  }
-  .about-badges {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-top: 24px;
-  }
-  .badge {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 13px;
-    color: rgba(255,255,255,0.75);
-  }
-  .badge-icon {
-    width: 32px;
-    height: 32px;
-    background: rgba(196,160,90,0.15);
-    border: 1px solid rgba(196,160,90,0.4);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 14px;
-    flex-shrink: 0;
-  }
+  .photo-card:hover img { transform: scale(1.04); }
 
-  /* ── CONTACT ── */
-  #contact {
-    background: #060e16;
-  }
-  .contact-grid {
-    max-width: 900px;
-    margin: 0 auto;
+  #trust { background: #0c1825; }
+  .trust-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 32px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
   }
-  .contact-card {
-    background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(255,255,255,0.1);
-    padding: 32px 24px;
-    text-align: center;
-    transition: border-color 0.2s, background 0.2s;
+  .trust-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 28px 24px;
   }
-  .contact-card:hover {
-    border-color: var(--gold);
-    background: rgba(196,160,90,0.08);
-  }
-  .contact-card-icon { font-size: 28px; margin-bottom: 12px; display: block; }
-  .contact-card-label {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 8px;
-  }
-  .contact-card-value {
-    font-size: 14px;
-    color: rgba(255,255,255,0.8);
-    line-height: 1.5;
-  }
-
-  /* ── PROCESS ── */
-  #process {
-    background: var(--cream);
-  }
-  .process-grid {
-    max-width: 1100px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 24px;
-  }
-  .process-step {
-    background: #fff;
-    border: 1px solid rgba(13,27,42,0.08);
-    padding: 30px 24px;
-  }
-  .process-step .step-num {
-    font-size: 11px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--gold);
-    font-weight: 800;
-    margin-bottom: 12px;
-  }
-  .process-step h3 {
+  .trust-card h3 {
     font-family: 'Playfair Display', serif;
-    color: var(--navy);
-    font-size: 24px;
+    font-size: 26px;
     margin-bottom: 10px;
   }
-  .process-step p {
-    color: #56606b;
-    font-size: 14px;
-    line-height: 1.75;
-  }
+  .trust-card p { color: var(--muted); font-size: 15px; }
 
-  /* ── FOOTER ── */
+  #services { background: var(--bg); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+  .service-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 30px 24px;
+  }
+  .service-card .tag {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+  .service-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    margin-bottom: 8px;
+  }
+  .service-card p { color: var(--muted); margin-bottom: 12px; }
+  .service-card ul { padding-left: 18px; color: rgba(255,255,255,0.85); }
+  .service-card li { margin: 8px 0; }
+
+  #process { background: var(--cream); color: var(--navy); }
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+  .step {
+    background: #fff;
+    border: 1px solid rgba(13,27,42,0.08);
+    padding: 28px 22px;
+  }
+  .step small {
+    color: var(--gold-2);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: 800;
+    display: block;
+    margin-bottom: 10px;
+  }
+  .step h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    margin-bottom: 8px;
+  }
+  .step p { color: #5f6973; }
+
+  #about { background: linear-gradient(180deg, var(--bg-2), var(--bg)); }
+  .about-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 44px;
+    align-items: center;
+  }
+  .about-image {
+    min-height: 520px;
+    background: url('https://cdn.myportfolio.com/91813933-56d9-4038-a217-d9c199846b2a/90d7132b-b2e4-406f-9f62-4686ae73a6a5_rw_3840.jpg?h=882e4b1cbe65c1fa7065ae2f0756d622') center/cover no-repeat;
+    border: 1px solid var(--line);
+  }
+  .about-copy h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(34px, 4vw, 50px);
+    margin-bottom: 14px;
+  }
+  .about-copy p {
+    color: var(--muted);
+    margin-bottom: 14px;
+    font-size: 16px;
+  }
+  .quote {
+    border-left: 3px solid var(--gold);
+    padding-left: 16px;
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    margin: 20px 0;
+    line-height: 1.5;
+  }
+  .badges { display: grid; gap: 10px; margin-top: 22px; }
+  .badges div { color: rgba(255,255,255,0.84); }
+
+  #contact { background: #070f18; }
+  .contact-box {
+    width: min(860px, 100%);
+    margin: 0 auto;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 38px 30px;
+    text-align: center;
+  }
+  .contact-box h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(34px, 4vw, 50px);
+    margin-bottom: 10px;
+  }
+  .contact-box p {
+    color: var(--muted);
+    margin-bottom: 22px;
+    font-size: 16px;
+  }
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  .contact-pill {
+    padding: 14px 18px;
+    border: 1px solid var(--line);
+    background: rgba(255,255,255,0.04);
+    font-weight: 700;
+  }
   footer {
     background: var(--gold);
-    padding: 24px 48px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  footer .logo {
-    font-family: 'Playfair Display', serif;
-    font-size: 18px;
     color: var(--navy);
+    padding: 20px 28px;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  footer .brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
     font-weight: 600;
   }
-  footer p {
-    font-size: 11px;
-    color: rgba(13,27,42,0.65);
-    text-align: right;
-    line-height: 1.6;
-  }
+  footer p { color: rgba(13,27,42,0.76); }
 
-  /* ── LIGHTBOX ── */
-  .lightbox {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.95);
-    z-index: 999;
-    align-items: center;
-    justify-content: center;
-  }
-  .lightbox.open { display: flex; }
-  .lightbox img {
-    max-width: 90vw;
-    max-height: 90vh;
-    object-fit: contain;
-  }
-  .lightbox-close {
-    position: absolute;
-    top: 20px; right: 24px;
-    font-size: 32px;
-    color: #fff;
-    cursor: pointer;
-    background: none;
-    border: none;
-    line-height: 1;
-  }
-
-  @media (max-width: 900px) {
-    .trust-grid, .process-grid, .contact-grid, .pricing-grid, .about-grid { grid-template-columns: 1fr; }
-    .photo-masonry { columns: 2; }
-    nav { padding: 16px 20px; }
-    section { padding: 64px 20px; }
-    .booking-form { padding: 28px 20px; }
-    .form-row { grid-template-columns: 1fr; }
-    footer { flex-direction: column; gap: 10px; text-align: center; }
-    footer p { text-align: center; }
-  }
-  @media (max-width: 640px) {
+  @media (max-width: 980px) {
+    .video-grid, .photo-grid, .trust-grid, .services-grid, .process-grid, .about-wrap { grid-template-columns: 1fr; }
+    nav { padding: 18px 20px; }
     .nav-links { display: none; }
-    .photo-masonry { columns: 1; }
-    .hero-title { font-size: clamp(34px, 10vw, 54px); }
-    .hero-label { letter-spacing: 3px; }
-    .proof-pill { width: 100%; text-align: center; }
+    section { padding: 72px 20px; }
   }
-
 </style>
 </head>
 <body>
+  <nav>
+    <div class="nav-logo">Josh Maxwell <span>Aerial</span></div>
+    <ul class="nav-links">
+      <li><a href="#videos">Videos</a></li>
+      <li><a href="#photos">Photos</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
 
-<!-- NAV -->
-<nav id="navbar">
-  <div class="nav-logo">Josh Maxwell <span>Aerial</span></div>
-  <ul class="nav-links">
-    <li><a href="#reel">Highlight Reel</a></li>
-    <li><a href="#photos">Photos</a></li>
-    <li><a href="#pricing">Services</a></li>
-    <li><a href="#booking">Book Now</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-</nav>
-
-<!-- HERO -->
-<section id="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-overlay"></div>
-  <div class="hero-content">
-    <p class="hero-label">✦ FAA Part 107 Licensed · Wheaton, IL · Fully Insured ✦</p>
-    <h1 class="hero-title">Premium Professional<br><em>Aerial Photos and Videos</em></h1>
-    <p class="hero-sub">Professional aerial photography and cinematic drone video for real estate, businesses, events, and marketing across Chicago and the surrounding suburbs.</p>
-    <div class="hero-proof">
-      <div class="proof-pill">Real estate</div>
-      <div class="proof-pill">Businesses</div>
-      <div class="proof-pill">Events</div>
-      <div class="proof-pill">Construction progress</div>
-      <div class="proof-pill">FAA Part 107 licensed</div>
-    </div>
-    <div class="hero-cta">
-      <a href="#reel" class="btn-primary">▶ Watch Highlight Reel</a>
-      <a href="#booking" class="btn-outline">Request a Quote</a>
-    </div>
-  </div>
-  <div class="scroll-hint"><span>Scroll</span></div>
-</section>
-
-<!-- HIGHLIGHT REEL -->
-<section id="reel" style="padding:80px 0; background:var(--navy);">
-  <div style="max-width:1000px; margin:0 auto; padding:0 48px;">
-    <div class="section-header">
-      <p class="section-label">✦ Highlight Reel ✦</p>
-      <h2 class="section-title">Drone Video Showcase</h2>
-      <div class="divider"></div>
-      <p class="section-sub">Ten aerial video reels — Chicago landmarks, Chicagoland suburbs, sports venues, and special events. Use the arrows or thumbnails to navigate.</p>
-    </div>
-
-    <div class="reel-carousel">
-      <div class="reel-slides">
-        <div class="reel-slide active">
-          <div class="video-frame">
-            <iframe src="https://www-ccv.adobe.io/v1/player/ccv/RwqUwnwMzmJ/embed?bgcolor=%230d1b2a&lazyLoading=true&api_key=BehancePro2View" allowfullscreen></iframe>
-          </div>
-        </div>
-        <div class="reel-slide">
-          <div class="video-frame">
-            <iframe src="https://www-ccv.adobe.io/v1/player/ccv/88ZXZ-ZYhet/embed?bgcolor=%230d1b2a&lazyLoading=true&api_key=BehancePro2View" allowfullscreen></iframe>
-          </div>
-        </div>
-        <div class="reel-slide">
-          <div class="video-frame">
-            <iframe src="https://www-ccv.adobe.io/v1/player/ccv/PxMJWtc3eq7/embed?bgcolor=%230d1b2a&lazyLoading=true&api_key=BehancePro2View" allowfullscreen></iframe>
-          </div>
-        </div>
-        <div class="reel-slide">
-          <div class="video-frame">
-            <iframe src="https://www-ccv.adobe.io/v1/player/ccv/TPLADRedJSh/embed?bgcolor=%230d1b2a&lazyLoading=true&api_key=BehancePro2View" allowfullscreen></iframe>
-          </div>
-        </div>
-        <div class="reel-slide">
-          <div class="video-frame">
-            <iframe src="https://www-ccv.adobe.io/v1/player/ccv/4gCW8qMJEzW/embed?bgcolor=%230d1b2a&lazyLoading=true&api_key=BehancePro2View" allowfullscreen></iframe>
-          </div>
-        </div>
-        <div class="reel-slide">
-          <div class="video-frame">
-            <iframe src="https://www-ccv.adobe.io/v1/player/ccv/3m_Se8N3X5Z/embed?bgcolor=%230d1b2a&lazyLoading=true&api_key=BehancePro2View" allowfullscreen></iframe>
-          </div>
-        </div>
-        <div class="reel-slide">
-          <div class="video-frame">
-            <iframe src="https://www-ccv.adobe.io/v1/player/ccv/ItRqMqQhdIq/embed?bgcolor=%230d1b2a&lazyLoading=true&api_key=BehancePro2View" allowfullscreen></iframe>
-          </div>
-        </div>
-        <div class="reel-slide">
-          <div class="video-frame">
-            <iframe src="https://www-ccv.adobe.io/v1/player/ccv/CwGQYoTsLpY/embed?bgcolor=%230d1b2a&lazyLoading=true&api_key=BehancePro2View" allowfullscreen></iframe>
-          </div>
-        </div>
-        <div class="reel-slide">
-          <div class="video-frame">
-            <iframe src="https://www-ccv.adobe.io/v1/player/ccv/GPHtGwCuHeN/embed?bgcolor=%230d1b2a&lazyLoading=true&api_key=BehancePro2View" allowfullscreen></iframe>
-          </div>
-        </div>
-        <div class="reel-slide">
-          <div class="video-frame">
-            <iframe src="https://www-ccv.adobe.io/v1/player/ccv/3pz3uorD8uY/embed?bgcolor=%230d1b2a&lazyLoading=true&api_key=BehancePro2View" allowfullscreen></iframe>
-          </div>
-        </div>
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="eyebrow">Chicago aerials by Josh Maxwell</div>
+      <h1>Very Professional <em>Aerial Photos and Video</em> for Chicago</h1>
+      <p class="hero-sub">Premium drone photography and cinematic aerial video for real estate, businesses, events, city landmarks, and marketing campaigns across Chicago and the surrounding suburbs.</p>
+      <div class="hero-proof">
+        <span>FAA Part 107 licensed</span>
+        <span>Fully insured</span>
+        <span>Real aerial portfolio</span>
+        <span>Chicago + suburbs</span>
+        <span>Fast turnaround</span>
       </div>
-
-      <div class="reel-nav">
-        <button class="reel-btn" id="prevBtn" onclick="changeSlide(-1)">&#8592;</button>
-        <div class="reel-dots" id="reelDots"></div>
-        <span class="reel-counter" id="reelCounter">1 / 10</span>
-        <button class="reel-btn" id="nextBtn" onclick="changeSlide(1)">&#8594;</button>
+      <div class="hero-cta">
+        <a class="btn" href="#videos">Watch the work</a>
+        <a class="btn-alt" href="#contact">Book a shoot</a>
       </div>
     </div>
+  </section>
 
-    <div class="reel-thumbs" id="reelThumbs">
-      <div class="reel-thumb active" onclick="goToSlide(0)"><span class="reel-thumb-icon">🏙️</span><span>Reel 01</span></div>
-      <div class="reel-thumb" onclick="goToSlide(1)"><span class="reel-thumb-icon">🌆</span><span>Reel 02</span></div>
-      <div class="reel-thumb" onclick="goToSlide(2)"><span class="reel-thumb-icon">🏟️</span><span>Reel 03</span></div>
-      <div class="reel-thumb" onclick="goToSlide(3)"><span class="reel-thumb-icon">🌅</span><span>Reel 04</span></div>
-      <div class="reel-thumb" onclick="goToSlide(4)"><span class="reel-thumb-icon">🚁</span><span>Reel 05</span></div>
-      <div class="reel-thumb" onclick="goToSlide(5)"><span class="reel-thumb-icon">🌇</span><span>Reel 06</span></div>
-      <div class="reel-thumb" onclick="goToSlide(6)"><span class="reel-thumb-icon">🏘️</span><span>Reel 07</span></div>
-      <div class="reel-thumb" onclick="goToSlide(7)"><span class="reel-thumb-icon">🌁</span><span>Reel 08</span></div>
-      <div class="reel-thumb" onclick="goToSlide(8)"><span class="reel-thumb-icon">🌃</span><span>Reel 09</span></div>
-      <div class="reel-thumb" onclick="goToSlide(9)"><span class="reel-thumb-icon">🌄</span><span>Reel 10</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- PHOTOS -->
-<section id="photos" style="background:var(--cream); padding:80px 48px;">
-  <div class="section-header">
-    <p class="section-label" style="color:var(--navy); opacity:0.6;">✦ Aerial Photography ✦</p>
-    <h2 class="section-title" style="color:var(--navy);">Stills From the Sky</h2>
-    <div class="divider"></div>
-    <p class="section-sub" style="color:#666;">High-resolution aerial photographs — Chicago, Chicagoland, and beyond.</p>
-  </div>
-
-  <div class="photo-masonry" style="max-width:1100px; margin:0 auto;">
-    <div class="photo-item" onclick="openLightbox(this)">
-      <img src="https://cdn.myportfolio.com/7ec43815-dfda-4a88-a0e1-4362d4b29373/24b88cea-52f0-4259-9e32-5688c1f75f60_rw_1200.jpg?h=862125401d6263e87a79fe0df3d52ca8" alt="Chicago Aerial" loading="lazy">
-      <div class="photo-overlay"></div>
-      <div class="photo-caption"><p>Chicago From Above</p></div>
-    </div>
-    <div class="photo-item" onclick="openLightbox(this)">
-      <img src="https://cdn.myportfolio.com/7ec43815-dfda-4a88-a0e1-4362d4b29373/36c76ede-f15d-400a-80ab-b13109b3a468_rw_1200.jpg?h=2f4a4d45aac85dedf1b820f62c6ba6f5" alt="Aerial View" loading="lazy">
-      <div class="photo-overlay"></div>
-      <div class="photo-caption"><p>Aerial Cityscape</p></div>
-    </div>
-    <div class="photo-item" onclick="openLightbox(this)">
-      <img src="https://cdn.myportfolio.com/7ec43815-dfda-4a88-a0e1-4362d4b29373/9b65d861-7ced-4b30-a8fe-e861f158517d_rw_1200.jpg?h=38efd22cd18ab4a2872029e4ac185c35" alt="Drone Photography" loading="lazy">
-      <div class="photo-overlay"></div>
-      <div class="photo-caption"><p>Drone Perspective</p></div>
-    </div>
-    <div class="photo-item" onclick="openLightbox(this)">
-      <img src="https://cdn.myportfolio.com/7ec43815-dfda-4a88-a0e1-4362d4b29373/adf6e1e1-1c89-44f2-a6b5-e207732a73af_rw_1200.jpg?h=73ac96763e05dc7a81f6bee35296350c" alt="Suburban Aerial" loading="lazy">
-      <div class="photo-overlay"></div>
-      <div class="photo-caption"><p>Suburban Landscape</p></div>
-    </div>
-    <div class="photo-item" onclick="openLightbox(this)">
-      <img src="https://cdn.myportfolio.com/7ec43815-dfda-4a88-a0e1-4362d4b29373/c53e15b0-c44d-479f-9747-928012a253e5_rw_1200.jpg?h=9f05fc9cd4848dd355afcd04ddf42dad" alt="Aerial Overview" loading="lazy">
-      <div class="photo-overlay"></div>
-      <div class="photo-caption"><p>Aerial Overview</p></div>
-    </div>
-    <div class="photo-item" onclick="openLightbox(this)">
-      <img src="https://cdn.myportfolio.com/7ec43815-dfda-4a88-a0e1-4362d4b29373/ed522217-e7aa-4dda-86ab-e6d7e90be2a6_rw_1200.jpg?h=354cde828a089338dad568c328ea9b4f" alt="Chicagoland" loading="lazy">
-      <div class="photo-overlay"></div>
-      <div class="photo-caption"><p>Chicagoland From Above</p></div>
-    </div>
-  </div>
-
-  <div style="text-align:center; margin-top:40px;">
-    <a href="https://jkmaxwell978c0f.myportfolio.com/home" target="_blank" class="btn-primary" style="background:var(--navy); display:inline-block;">View Full Portfolio →</a>
-  </div>
-</section>
-
-<!-- PRICING -->
-<section id="pricing" style="background:#060e16; padding:80px 48px;">
-  <div class="section-header">
-    <p class="section-label">✦ Chicago Services ✦</p>
-    <h2 class="section-title">Aerial Services & Packages</h2>
-    <div class="divider"></div>
-    <p class="section-sub">Flexible packages for properties, businesses, events, construction updates, and branded marketing content across Chicagoland.</p>
-  </div>
-
-  <div class="pricing-grid">
-
-    <!-- STANDARD -->
-    <div class="pricing-card">
-      <p class="pricing-tier">Starter Package</p>
-      <h3 class="pricing-name">Photo Essentials</h3>
-      <p class="pricing-hours">Half Day · Up to 3 Hours On Site</p>
-      <div class="pricing-price"><span>$</span>450</div>
-      <p class="pricing-per">ideal for listings and quick marketing needs</p>
-      <ul class="pricing-features">
-        <li>20 to 30 edited high-resolution aerial photos</li>
-        <li>Coverage for one property, location, or small event</li>
-        <li>Multiple angles and hero shots</li>
-        <li>Fast digital delivery</li>
-        <li>Commercial use license included</li>
-      </ul>
-      <a href="#booking" class="pricing-cta">Book Starter</a>
-    </div>
-
-    <!-- GOLD (FEATURED) -->
-    <div class="pricing-card featured">
-      <div class="pricing-badge">⭐ Most Popular</div>
-      <p class="pricing-tier">Most Popular</p>
-      <h3 class="pricing-name">Photo + Video</h3>
-      <p class="pricing-hours">Full Day · Up to 6 Hours On Site</p>
-      <div class="pricing-price"><span>$</span>900</div>
-      <p class="pricing-per">complete content package</p>
-      <ul class="pricing-features">
-        <li>40 to 60 edited aerial photos</li>
-        <li>One cinematic highlight video</li>
-        <li>Social-ready clips for reels and posts</li>
-        <li>Coverage for real estate, businesses, or events</li>
-        <li>Fast digital delivery</li>
-        <li>Commercial use license included</li>
-      </ul>
-      <a href="#booking" class="pricing-cta">Book Photo + Video</a>
-    </div>
-
-    <!-- PREMIUM -->
-    <div class="pricing-card">
-      <p class="pricing-tier">Premium Package</p>
-      <h3 class="pricing-name">Signature Coverage</h3>
-      <p class="pricing-hours">Full Day · Up to 8 Hours On Site</p>
-      <div class="pricing-price"><span>$</span>1,250</div>
-      <p class="pricing-per">for premium events and commercial campaigns</p>
-      <ul class="pricing-features">
-        <li>Extended aerial photo and video coverage</li>
-        <li>Ideal for events, venues, brands, and larger properties</li>
-        <li>60 to 100 edited photos</li>
-        <li>Cinematic feature edit plus social clips</li>
-        <li>Priority turnaround</li>
-        <li>Commercial use license included</li>
-      </ul>
-      <a href="#booking" class="pricing-cta">Book Signature</a>
-    </div>
-
-  </div>
-
-  <!-- SEASONAL -->
-  <div style="max-width:1000px; margin:32px auto 0; border:1px solid rgba(196,160,90,0.4); padding:32px 40px; display:flex; align-items:center; justify-content:space-between; gap:32px; flex-wrap:wrap; background:rgba(196,160,90,0.06);">
-    <div>
-      <p style="font-size:10px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--gold); margin-bottom:6px;">✦ Best Value — Ongoing Content Package</p>
-      <h3 style="font-family:'Playfair Display',serif; font-size:24px; color:#fff; font-weight:400; margin-bottom:8px;">3 Shoots Across the Year</h3>
-      <p style="font-size:13px; color:rgba(255,255,255,0.65); max-width:520px; line-height:1.7;">Perfect for businesses, real estate teams, construction updates, and venues that need fresh aerial content throughout the year.</p>
-    </div>
-    <div style="text-align:center; flex-shrink:0;">
-      <div style="font-size:42px; font-weight:900; color:#fff; line-height:1;">Custom</div>
-      <p style="font-size:12px; color:rgba(255,255,255,0.45); margin-bottom:16px;">multi-shoot plans available</p>
-      <a href="#booking" class="btn-primary" style="display:inline-block;">Ask About Ongoing Coverage</a>
-    </div>
-  </div>
-
-  <div class="pricing-addons">
-    <p><strong>Add-ons:</strong> &nbsp;Extra hour +$125 &nbsp;·&nbsp; Rush 24hr delivery +$150 &nbsp;·&nbsp; Raw footage +$150 &nbsp;·&nbsp; Vertical social edits +$100 &nbsp;·&nbsp; Certificate of Insurance available upon request</p>
-  </div>
-</section>
-
-<!-- BOOKING -->
-<section id="booking" style="background:var(--navy); padding:80px 48px;">
-  <div class="section-header">
-    <p class="section-label">✦ Book a Shoot ✦</p>
-    <h2 class="section-title">Request Your Date</h2>
-    <div class="divider"></div>
-    <p class="section-sub">Fill out the form and Josh will follow up within 24 hours to confirm availability and details.</p>
-  </div>
-
-  <div class="booking-form">
-    <form onsubmit="handleBooking(event)">
-      <div class="form-row">
-        <div class="form-group">
-          <label>Your Name</label>
-          <input type="text" placeholder="John Smith" required>
-        </div>
-        <div class="form-group">
-          <label>Location / Business / Event</label>
-          <input type="text" placeholder="Chicago property, business, or event" required>
-        </div>
+  <section id="videos">
+    <div class="section-inner">
+      <div class="section-head">
+        <div class="kicker">Aerial video</div>
+        <h2>Cinematic Drone Video That Feels Premium</h2>
+        <p>These videos are pulled from your actual aerial portfolio and presented in a cleaner, more professional layout built to help clients picture you shooting their project.</p>
       </div>
-      <div class="form-row">
-        <div class="form-group">
-          <label>Phone Number</label>
-          <input type="tel" placeholder="630-555-0100" required>
-        </div>
-        <div class="form-group">
-          <label>Email Address</label>
-          <input type="email" placeholder="you@yourvenue.com" required>
-        </div>
-      </div>
-      <div class="form-row">
-        <div class="form-group">
-          <label>Package</label>
-          <select required>
-            <option value="">Select a Package</option>
-            <option>Starter — Photo Essentials ($450)</option>
-            <option>Most Popular — Photo + Video ($900)</option>
-            <option>Premium — Signature Coverage ($1,250)</option>
-            <option>Ongoing Coverage — Custom Quote</option>
-            <option>Not sure — let's talk</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>Preferred Date</label>
-          <input type="date">
-        </div>
-      </div>
-      <div class="form-row">
-        <div class="form-group form-full">
-          <label>Anything else we should know?</label>
-          <textarea placeholder="Tell Josh about your project, event, or what you're looking to capture..."></textarea>
-        </div>
-      </div>
-      <button type="submit" class="form-submit">Send Booking Request →</button>
-    </form>
-    <p class="form-note">Josh responds within 24 hours · FAA Part 107 Licensed · Fully Insured · COI available upon request<br>Or call/text directly: <strong style="color:var(--gold);">630-777-8669</strong></p>
-  </div>
-
-  <!-- QR CODE -->
-  <div style="text-align:center; margin-top:56px;">
-    <p style="font-size:10px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:var(--gold); margin-bottom:16px;">✦ Share This Page ✦</p>
-    <div style="display:inline-block; background:#fff; padding:14px; margin-bottom:12px;">
-      <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&color=0d1b2a&bgcolor=ffffff&data=https://is.gd/VmsmRS" alt="Booking QR Code" style="display:block; width:160px; height:160px;">
-    </div>
-    <p style="font-size:13px; color:rgba(255,255,255,0.6);">Scan to view this website & book a shoot</p>
-    <p style="font-size:11px; color:var(--gold); margin-top:4px; letter-spacing:1px;">jkmaxwell97@icloud.com · 630-777-8669</p>
-  </div>
-</section>
-
-<!-- TRUST -->
-<section id="trust" style="padding:80px 48px;">
-  <div class="section-header">
-    <p class="section-label">✦ Why Clients Hire Josh ✦</p>
-    <h2 class="section-title">Aerial Content That Helps You Stand Out</h2>
-    <div class="divider"></div>
-    <p class="section-sub">The goal is not just pretty footage. It is content that makes your property, business, or event look more valuable, more professional, and more worth contacting.</p>
-  </div>
-  <div class="trust-grid">
-    <div class="trust-card">
-      <h3>Premium Visuals</h3>
-      <p>Clean composition, strong angles, and polished editing that make listings, venues, and brands look elevated and professional.</p>
-    </div>
-    <div class="trust-card">
-      <h3>Easy To Work With</h3>
-      <p>Clear communication, dependable scheduling, and fast delivery so clients feel confident from the first call to the final files.</p>
-    </div>
-    <div class="trust-card">
-      <h3>Built For Marketing</h3>
-      <p>Photos and videos sized for websites, social media, advertising, brochures, and sales materials so your content actually gets used.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section id="about" style="background:var(--navy); padding:80px 48px;">
-  <div class="about-grid">
-    <div class="about-photo">
-      <img src="https://cdn.myportfolio.com/7ec43815-dfda-4a88-a0e1-4362d4b29373/c53e15b0-c44d-479f-9747-928012a253e5_rw_1920.jpg?h=9c784d34d3e3793ac03882b442c1d248" alt="Josh Maxwell" style="width:100%;height:100%;object-fit:cover;">
-      <div style="position:absolute;bottom:-2px;right:-2px;width:70%;height:70%;border:2px solid var(--gold);z-index:-1;pointer-events:none;"></div>
-    </div>
-    <div class="about-text">
-      <p class="section-label">✦ About Josh Maxwell</p>
-      <h2 class="section-title">The Pilot Behind the Lens</h2>
-      <div class="divider" style="margin:16px 0;"></div>
-      <p>My name is Josh Maxwell, and aerial photography is more than a career, it's my calling. I've been passionate about drones and the art of flight since I was 16 years old, and that passion has never wavered.</p>
-      <p>I graduated from Judson University with a degree in Film & Photography, and I hold my FAA Part 107 Commercial Drone License — an achievement I'm especially proud of, having overcome a learning disability to earn it. That experience taught me that determination, creativity, and heart matter more than anything else.</p>
-      <div class="about-quote">"My goal is simple — to show the world from above in a way that moves people and tells a story no ground camera ever could."</div>
-      <p>What drives me is the unique power of aerial perspective — helping businesses showcase their location, revealing the hidden beauty of Chicagoland's neighborhoods, and setting the perfect scene for once-in-a-lifetime moments.</p>
-      <div class="about-badges">
-        <div class="badge"><span class="badge-icon">✈</span>FAA Part 107 Licensed · Fully Insured · COI Available</div>
-        <div class="badge"><span class="badge-icon">🎓</span>Judson University — Film & Photography</div>
-        <div class="badge"><span class="badge-icon">📍</span>Wheaton, IL · Serving All of Chicagoland</div>
-        <div class="badge"><span class="badge-icon">📷</span>Premium aerial photo and video portfolio</div>
+      <div class="video-grid">
+        <div class="video-card"><div class="video-frame"><iframe src="https://www-ccv.adobe.io/v1/player/ccv/5ZeeNMr2IDm/embed?bgcolor=%2309111b&lazyLoading=true&api_key=BehancePro2View" allowfullscreen></iframe></div><p>Chicago skyline and city movement</p></div>
+        <div class="video-card"><div class="video-frame"><iframe src="https://www-ccv.adobe.io/v1/player/ccv/AacbJhnwckV/embed?bgcolor=%2309111b&lazyLoading=true&api_key=BehancePro2View" allowfullscreen></iframe></div><p>Professional aerial footage for marketing and promotion</p></div>
+        <div class="video-card"><div class="video-frame"><iframe src="https://www-ccv.adobe.io/v1/player/ccv/DMs6UcqyD8Y/embed?bgcolor=%2309111b&lazyLoading=true&api_key=BehancePro2View" allowfullscreen></iframe></div><p>Dynamic Chicago drone visuals</p></div>
+        <div class="video-card"><div class="video-frame"><iframe src="https://www-ccv.adobe.io/v1/player/ccv/SfdVv8SpMCw/embed?bgcolor=%2309111b&lazyLoading=true&api_key=BehancePro2View" allowfullscreen></iframe></div><p>Commercial style aerial content</p></div>
+        <div class="video-card"><div class="video-frame"><iframe src="https://www-ccv.adobe.io/v1/player/ccv/PLi64gqCPwM/embed?bgcolor=%2309111b&lazyLoading=true&api_key=BehancePro2View" allowfullscreen></iframe></div><p>Real estate and location showcase footage</p></div>
+        <div class="video-card"><div class="video-frame"><iframe src="https://www-ccv.adobe.io/v1/player/ccv/MLoDENpGW9E/embed?bgcolor=%2309111b&lazyLoading=true&api_key=BehancePro2View" allowfullscreen></iframe></div><p>High-end aerial storytelling</p></div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- PROCESS -->
-<section id="process" style="padding:80px 48px;">
-  <div class="section-header">
-    <p class="section-label" style="color:var(--navy); opacity:0.65;">✦ Simple Process ✦</p>
-    <h2 class="section-title" style="color:var(--navy);">How It Works</h2>
-    <div class="divider"></div>
-    <p class="section-sub" style="color:#666;">A simple process that makes it easy to get great aerial content without the usual hassle.</p>
-  </div>
-  <div class="process-grid">
-    <div class="process-step">
-      <div class="step-num">Step 01</div>
-      <h3>Reach Out</h3>
-      <p>Share your property, business, event, or project details along with your goals and ideal timing.</p>
+  <section id="photos">
+    <div class="section-inner">
+      <div class="section-head">
+        <div class="kicker" style="color: var(--gold-2);">Aerial photography</div>
+        <h2>Professional Images Pulled From Your Real Portfolio</h2>
+        <p>Clean, bold, marketable stills that help listings, brands, venues, and local businesses look more valuable and more polished.</p>
+      </div>
+      <div class="photo-grid">
+        <div class="photo-card"><img src="https://cdn.myportfolio.com/91813933-56d9-4038-a217-d9c199846b2a/1562d0a7-c36e-486e-ac8c-fc6048c78cbd_rw_3840.jpg?h=6d87f894116e65ebf4fbfb0b9b410d71" alt="Chicago aerial photo"></div>
+        <div class="photo-card"><img src="https://cdn.myportfolio.com/91813933-56d9-4038-a217-d9c199846b2a/e1d2f887-8f27-4650-b52a-ad32030b7c5c_rw_3840.jpg?h=e45cf8a5d6e85346c90a30f1f3ee0ac3" alt="Aerial city photo"></div>
+        <div class="photo-card"><img src="https://cdn.myportfolio.com/91813933-56d9-4038-a217-d9c199846b2a/90d7132b-b2e4-406f-9f62-4686ae73a6a5_rw_3840.jpg?h=882e4b1cbe65c1fa7065ae2f0756d622" alt="Drone aerial image"></div>
+        <div class="photo-card"><img src="https://cdn.myportfolio.com/91813933-56d9-4038-a217-d9c199846b2a/7e41f239-8776-4d20-881e-ab3e27e73446_rw_3840.jpg?h=daf68555bdd09e337cd202f4a52a443b" alt="Professional aerial photo"></div>
+        <div class="photo-card"><img src="https://cdn.myportfolio.com/91813933-56d9-4038-a217-d9c199846b2a/19fdb991-21c4-494e-925f-5c22b5ce98bd_rw_3840.jpg?h=7d3f83fd5ec4d87cfeeb0ac8a1efb195" alt="Chicago drone view"></div>
+        <div class="photo-card"><img src="https://cdn.myportfolio.com/91813933-56d9-4038-a217-d9c199846b2a/c5cc1f2a-c65d-42d3-b933-94f7018489a7_rw_1920.jpg?h=522936ea3b2c90451a878448bf050de8" alt="Aerial portfolio image"></div>
+      </div>
     </div>
-    <div class="process-step">
-      <div class="step-num">Step 02</div>
-      <h3>Plan The Shoot</h3>
-      <p>Josh helps choose the right package, capture plan, and timing for the best lighting and best results.</p>
+  </section>
+
+  <section id="trust">
+    <div class="section-inner">
+      <div class="section-head">
+        <div class="kicker">Why people hire you</div>
+        <h2>You Need More Than Good Drone Shots, You Need Work That Sells</h2>
+        <p>This site is positioned to help visitors trust your professionalism, see the quality of your work quickly, and feel confident reaching out.</p>
+      </div>
+      <div class="trust-grid">
+        <div class="trust-card"><h3>Premium look</h3><p>Your work is presented with a cleaner, higher-end feel so clients immediately see value instead of just seeing random clips and images.</p></div>
+        <div class="trust-card"><h3>Marketing ready</h3><p>Positioned for real estate, business promotion, events, and branded content so buyers can instantly connect your work to what they need.</p></div>
+        <div class="trust-card"><h3>Trustworthy</h3><p>Licensed, insured, local, and professional, which matters when clients are choosing who to let capture their property, venue, or event.</p></div>
+      </div>
     </div>
-    <div class="process-step">
-      <div class="step-num">Step 03</div>
-      <h3>Capture The Content</h3>
-      <p>Your location is filmed and photographed professionally with a focus on clean, useful marketing shots.</p>
+  </section>
+
+  <section id="services">
+    <div class="section-inner">
+      <div class="section-head">
+        <div class="kicker">Services</div>
+        <h2>Aerial Content Packages Built To Get Hired</h2>
+        <p>Clear packages help people understand what you offer fast, without making them guess.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="tag">Starter</div>
+          <h3>Aerial Photos</h3>
+          <p>For properties, businesses, and simple location shoots.</p>
+          <ul>
+            <li>20 to 30 edited aerial photos</li>
+            <li>Clean high-resolution delivery</li>
+            <li>Great for listings and websites</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <div class="tag">Most popular</div>
+          <h3>Photos + Video</h3>
+          <p>The best all-around package for marketing and promotion.</p>
+          <ul>
+            <li>Aerial photo coverage</li>
+            <li>One cinematic highlight video</li>
+            <li>Social-ready clips for reels and ads</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <div class="tag">Premium</div>
+          <h3>Signature Coverage</h3>
+          <p>For events, brands, and premium commercial work.</p>
+          <ul>
+            <li>Extended coverage window</li>
+            <li>High-end edited assets</li>
+            <li>Fast turnaround and premium presentation</li>
+          </ul>
+        </div>
+      </div>
     </div>
-    <div class="process-step">
-      <div class="step-num">Step 04</div>
-      <h3>Receive Your Files</h3>
-      <p>Edited photos and video are delivered digitally, ready for your website, listings, social media, and promotions.</p>
+  </section>
+
+  <section id="process">
+    <div class="section-inner">
+      <div class="section-head">
+        <div class="kicker" style="color: var(--gold-2);">Simple process</div>
+        <h2>Easy To Book, Easy To Work With</h2>
+        <p>A simple process helps clients feel comfortable contacting you.</p>
+      </div>
+      <div class="process-grid">
+        <div class="step"><small>Step 01</small><h3>Reach Out</h3><p>Tell Josh what you need captured and where your project is located.</p></div>
+        <div class="step"><small>Step 02</small><h3>Plan It</h3><p>Choose the right package, timing, and goals for the shoot.</p></div>
+        <div class="step"><small>Step 03</small><h3>Shoot It</h3><p>Your content is captured professionally with a focus on clean, marketable visuals.</p></div>
+        <div class="step"><small>Step 04</small><h3>Receive It</h3><p>Edited files are delivered ready for websites, social media, and marketing.</p></div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- CONTACT -->
-<section id="contact" style="background:#060e16; padding:80px 48px;">
-  <div class="section-header">
-    <p class="section-label">✦ Get In Touch ✦</p>
-    <h2 class="section-title">Ready to Work Together?</h2>
-    <div class="divider"></div>
-    <p class="section-sub">Book a shoot, request a COI, or license a photo. Josh responds quickly and works with you from first call to final delivery.</p>
-  </div>
-  <div class="contact-grid">
-    <a href="tel:6307778669" class="contact-card">
-      <span class="contact-card-icon">📞</span>
-      <p class="contact-card-label">Call or Text</p>
-      <p class="contact-card-value">630-777-8669</p>
-    </a>
-    <a href="mailto:jkmaxwell97@icloud.com" class="contact-card">
-      <span class="contact-card-icon">✉️</span>
-      <p class="contact-card-label">Email</p>
-      <p class="contact-card-value">jkmaxwell97@icloud.com</p>
-    </a>
-    <a href="https://jkmaxwell978c0f.myportfolio.com/home" target="_blank" class="contact-card">
-      <span class="contact-card-icon">🌐</span>
-      <p class="contact-card-label">Portfolio</p>
-      <p class="contact-card-value">myportfolio.com<br>jkmaxwell978c0f</p>
-    </a>
-  </div>
-  <div style="text-align:center; margin-top:48px;">
-    <a href="#booking" style="display:inline-flex; align-items:center; gap:10px; background:var(--gold); color:#fff; font-weight:700; font-size:12px; letter-spacing:2px; text-transform:uppercase; padding:16px 36px;">
-      Book Your Aerial Shoot →
-    </a>
-  </div>
-</section>
+  <section id="about">
+    <div class="section-inner about-wrap">
+      <div class="about-image"></div>
+      <div class="about-copy">
+        <div class="eyebrow">About Josh Maxwell</div>
+        <h2>The Pilot Behind the Camera</h2>
+        <p>Josh Maxwell creates aerial photo and video content that helps businesses, events, and properties stand out with a polished, cinematic look.</p>
+        <p>With a background in film and photography and a strong eye for visual storytelling, he brings a premium feel to every project, whether it is a real estate listing, city showcase, event, or branded campaign.</p>
+        <div class="quote">“The goal is simple, make every location look important, valuable, and worth paying attention to.”</div>
+        <p>Based in the Chicago area, Josh focuses on strong communication, dependable service, and images and videos clients can actually use to market themselves.</p>
+        <div class="badges">
+          <div>FAA Part 107 Licensed</div>
+          <div>Fully Insured</div>
+          <div>Serving Chicago and surrounding suburbs</div>
+          <div>Professional aerial photos and video</div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<!-- FOOTER -->
-<footer>
-  <div class="logo">Josh Maxwell Aerial Photography</div>
-  <p>FAA Part 107 Licensed · Fully Insured<br>Wheaton, IL · Serving All of Chicagoland</p>
-</footer>
+  <section id="contact">
+    <div class="contact-box">
+      <div class="eyebrow">Book Josh Maxwell</div>
+      <h2>Ready To Hire Josh For Your Aerial Project?</h2>
+      <p>If you need premium aerial photos or cinematic drone video in Chicago, reach out and get a quote for your property, business, event, or campaign.</p>
+      <div class="contact-links">
+        <a class="contact-pill" href="tel:6307778669">Call or text: 630-777-8669</a>
+        <a class="contact-pill" href="mailto:jkmaxwell97@icloud.com">Email: jkmaxwell97@icloud.com</a>
+      </div>
+      <a class="btn" href="https://jkmaxwell979cbc.myportfolio.com/drone-work-to-show-the-chamber-of-wheaton" target="_blank">View full portfolio</a>
+    </div>
+  </section>
 
-<!-- LIGHTBOX -->
-<div class="lightbox" id="lightbox" onclick="closeLightbox()">
-  <button class="lightbox-close" onclick="closeLightbox()">×</button>
-  <img id="lightboxImg" src="" alt="">
-</div>
-
-<script>
-  // NAV scroll effect
-  window.addEventListener('scroll', () => {
-    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
-  });
-
-  // REEL CAROUSEL
-  let currentSlide = 0;
-  const slides = document.querySelectorAll('.reel-slide');
-  const totalSlides = slides.length;
-  const dotsContainer = document.getElementById('reelDots');
-  const thumbs = document.querySelectorAll('.reel-thumb');
-
-  // Build dots
-  for (let i = 0; i < totalSlides; i++) {
-    const dot = document.createElement('div');
-    dot.className = 'reel-dot' + (i === 0 ? ' active' : '');
-    dot.onclick = () => goToSlide(i);
-    dotsContainer.appendChild(dot);
-  }
-
-  function goToSlide(n) {
-    slides[currentSlide].classList.remove('active');
-    thumbs[currentSlide].classList.remove('active');
-    dotsContainer.children[currentSlide].classList.remove('active');
-    currentSlide = (n + totalSlides) % totalSlides;
-    slides[currentSlide].classList.add('active');
-    thumbs[currentSlide].classList.add('active');
-    dotsContainer.children[currentSlide].classList.add('active');
-    document.getElementById('reelCounter').textContent = (currentSlide + 1) + ' / ' + totalSlides;
-  }
-
-  function changeSlide(dir) {
-    goToSlide(currentSlide + dir);
-  }
-
-  // LIGHTBOX
-  function openLightbox(el) {
-    const img = el.querySelector('img');
-    document.getElementById('lightboxImg').src = img.src;
-    document.getElementById('lightbox').classList.add('open');
-  }
-  function closeLightbox() {
-    document.getElementById('lightbox').classList.remove('open');
-  }
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
-
-  // BOOKING FORM
-  function handleBooking(e) {
-    e.preventDefault();
-    const form = e.target;
-    const name = form.querySelector('input[type=text]').value;
-    const project = form.querySelectorAll('input[type=text]')[1].value;
-    const phone = form.querySelector('input[type=tel]').value;
-    const email = form.querySelector('input[type=email]').value;
-    const pkg = form.querySelector('select').value;
-    const date = form.querySelector('input[type=date]').value;
-    const notes = form.querySelector('textarea').value;
-
-    const subject = encodeURIComponent('Booking Request — ' + project);
-    const body = encodeURIComponent(
-      'Name: ' + name + '\n' +
-      'Project/Venue: ' + project + '\n' +
-      'Phone: ' + phone + '\n' +
-      'Email: ' + email + '\n' +
-      'Package: ' + pkg + '\n' +
-      'Preferred Date: ' + (date || 'Flexible') + '\n\n' +
-      'Notes:\n' + (notes || 'None')
-    );
-    window.location.href = 'mailto:jkmaxwell97@icloud.com?subject=' + subject + '&body=' + body;
-  }
-</script>
-
+  <footer>
+    <div class="brand">Chicago Aerials by Josh Maxwell</div>
+    <p>Premium drone photos and video for Chicago, real estate, business, and events.</p>
+  </footer>
 </body>
 </html>
